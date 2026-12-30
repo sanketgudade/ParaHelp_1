@@ -1,0 +1,20 @@
+# ParaHelp Apache Security Rules (XAMPP)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(self)"
+</IfModule>
+
+# Block web access to sensitive dotfiles, configs, logs, and backend scripts
+<FilesMatch "(^\.env|^\.git|\.py$|\.sql$|\.log$|\.bak$|\.md$|^package(-lock)?\.json$|^config\.php$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+Options -Indexes

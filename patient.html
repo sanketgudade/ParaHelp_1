@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Instructions — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <a class="ph-skip-link" href="#main-content">Skip to instructions</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">Assistive Communication</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Main navigation">
+                <div class="ph-lang-pills" role="navigation" aria-label="Language selection">
+                <a href="patient.html?lang=en" id="pill-en">EN</a>
+                <a href="patient.html?lang=hi" id="pill-hi">हिंदी</a>
+                <a href="patient.html?lang=mr" id="pill-mr">मराठी</a>
+            </div>
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html" class="active" aria-current="page">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main ph-main-narrow">
+        <section class="ph-card">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">Step 3 of 3 &mdash; Patient Guide</span>
+                <h1 id="greeting" class="ph-page-title"></h1>
+                <div id="dateTime" class="ph-badge-time"></div>
+            </div>
+
+            <div class="instructions">
+                <h2 id="instructionsTitle" class="ph-section-title"></h2>
+                <p id="introText" style="font-size: 1.05rem; color: var(--ph-text-muted); margin-top: 0;"></p>
+                <ul id="instructionsList" class="ph-list"></ul>
+
+                <div class="ph-btn-row ph-mt-3">
+                    <a href="Main.html" id="startButton" class="ph-btn ph-btn-primary ph-btn-lg">Let's Start</a>
+                    <a href="Caretaker.html" class="ph-btn ph-btn-subtle ph-btn-lg">Back to Caretaker Setup</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">Home</a>
+                <a href="Caretaker.html">Caretaker Setup</a>
+                <a href="Help1.html">Help</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function getQueryParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadLanguageContent(language) {
+            const content = {
+                en: {
+                    greeting: `Hello ${getQueryParameter('name') || 'User'}, we are here to help you.`,
+                    instructionsTitle: "Instructions for You",
+                    introText: "You can communicate your needs by pressing a button. Here’s how:",
+                    instructions: [
+                        "Press a Button: Each button has an image and label that represent different needs or requests, like 'Food,' 'Toilet,' or 'Help.'",
+                        "What Happens: When you press a button, a message will appear on the screen, and a sound will play to alert your caretaker.",
+                        "Response Time: Your caretaker will be notified immediately and will come to assist you.",
+                        "Additional Buttons: There are also buttons for accessing entertainment and information websites.",
+                        "Input Methods: You can interact with the system using the following methods:",
+                        "1. Hand Sensor: A sensor will be placed on your finger. When the green outline appears around the button on the screen, move your finger to press it.",
+                        "2. Eye Movement or Blinks: You can also use eye movement or blinks to select buttons on the screen."
+                    ],
+                    startButton: "Let's Start",
+                    startButtonLink: "Main.html"
+                },
+                hi: {
+                    greeting: `नमस्ते ${getQueryParameter('name') || 'उपयोगकर्ता'}! हम आपकी मदद के लिए यहाँ हैं।`,
+                    instructionsTitle: "आपके लिए निर्देश",
+                    introText: "आप एक बटन दबाकर अपनी जरूरतों को संप्रेषित कर सकते हैं। यहाँ बताया गया है कि कैसे:",
+                    instructions: [
+                        "बटन दबाएँ: प्रत्येक बटन एक विशिष्ट आवश्यकता या अनुरोध को दर्शाता है, जैसे 'खाना,' 'टॉयलेट,' या 'मदद।'",
+                        "क्या होगा: जब आप बटन दबाएंगे, एक संदेश स्क्रीन पर दिखाई देगा और आपके देखभालकर्ता को सूचित करने के लिए एक ध्वनि चलेगी।",
+                        "प्रतिक्रिया का समय: आपके देखभालकर्ता को तुरंत सूचित किया जाएगा और वे आपकी सहायता के लिए आएंगे।",
+                        "अधिक बटन: मनोरंजन और जानकारी वाली वेबसाइटों तक पहुँचने के लिए भी बटन हैं।",
+                        "इनपुट विधियाँ: आप निम्नलिखित विधियों का उपयोग करके सिस्टम के साथ इंटरैक्ट कर सकते हैं:",
+                        "1. हाथ सेंसर: एक सेंसर आपकी उंगली के नीचे रखा जाएगा। जब स्क्रीन पर बटन के चारों ओर हरी रेखा दिखाई दे, तो बटन दबाने के लिए अपने उंगली को हिलाएँ।",
+                        "2. आँख की गति या झपकना: आप स्क्रीन पर बटन चुनने के लिए आँख की गति या झपकने का भी उपयोग कर सकते हैं।"
+                    ],
+                    startButton: "चलें शुरू करें",
+                    startButtonLink: "mainhindi.html"
+                },
+                mr: {
+                    greeting: `${getQueryParameter('name') || 'वापरकर्ता'} नमस्कार! आम्ही तुमची मदत करण्यासाठी येथे आहोत.`,
+                    instructionsTitle: "तुमच्यासाठी निर्देश",
+                    introText: "तुम्ही एक बटन दाबून तुमच्या गरजा संवाद साधू शकता.",
+                    instructions: [
+                        "बटन दाबा: प्रत्येक बटन विशिष्ट गरज किंवा विनंती दर्शवते, जसे 'अन्न,' 'टॉयलेट,' किंवा 'मदत.'",
+                        "काय होईल: जेव्हा तुम्ही बटन दाबाल, एक संदेश स्क्रीनवर दिसेल आणि तुमच्या देखरेख करणाऱ्याला सूचित करण्यासाठी एक ध्वनी खेळेल.",
+                        "प्रतिक्रिया वेळ: तुमच्या देखरेख करणाऱ्याला लगेच सूचित केले जाईल आणि ते तुमच्याकडे मदतीसाठी येतील.",
+                        "अधिक बटणे: मनोरंजन आणि माहितीच्या वेबसाइट्सपर्यंत पोहोचण्यासाठीही बटणे आहेत.",
+                        "इनपुट पद्धती: तुम्ही खालील पद्धती वापरून सिस्टमसह संवाद साधू शकता:",
+                        "1. हात सेंसर: एक सेंसर तुमच्या बोटाखाली ठेवले जाईल. स्क्रीनवर बटनाभोवती हिरवी रेखा दिसल्यावर, बटन दाबण्यासाठी तुमचा अंगठा हलवा.",
+                        "2. डोळ्यांची हालचाल किंवा डोळ्यांची उघडझापन: तुम्ही स्क्रीनवरील बटणे निवडण्यासाठी डोळ्यांची हालचाल किंवा ब्लिंकिंग वापरू शकता."
+                    ],
+                    startButton: "सुरू करूया",
+                    startButtonLink: "mainmarathi.html"
+                }
+            };
+
+            if (!content[language]) {
+                console.error('Invalid language selected:', language);
+                return;
+            }
+
+            const nameParam = getQueryParameter('name');
+            ['en', 'hi', 'mr'].forEach(code => {
+                const pill = document.getElementById('pill-' + code);
+                if (pill) {
+                    const qs = nameParam ? `?name=${encodeURIComponent(nameParam)}&lang=${code}` : `?lang=${code}`;
+                    pill.setAttribute('href', `patient.html${qs}`);
+                    pill.classList.toggle('active', code === language);
+                }
+            });
+
+            document.getElementById('greeting').textContent = content[language].greeting;
+            document.getElementById('instructionsTitle').textContent = content[language].instructionsTitle;
+            document.getElementById('introText').textContent = content[language].introText;
+            const ul = document.getElementById('instructionsList');
+            ul.innerHTML = '';
+            content[language].instructions.forEach(instruction => {
+                const li = document.createElement('li');
+                li.textContent = instruction;
+                ul.appendChild(li);
+            });
+            document.getElementById('startButton').textContent = content[language].startButton;
+            document.getElementById('startButton').setAttribute('href', content[language].startButtonLink);
+        }
+
+        const selectedLanguage = getQueryParameter('lang') || 'en';
+        loadLanguageContent(selectedLanguage);
+
+        const currentDateTime = new Date();
+        document.getElementById('dateTime').textContent = currentDateTime.toLocaleString();
+        console.log('Selected language:', selectedLanguage);
+    </script>
+    <script src="parahelp-ui.js"></script>
+</body>
+</html>

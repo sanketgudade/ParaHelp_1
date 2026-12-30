@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParaHelp — Assistive Communication Platform</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <a class="ph-skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">Assistive Communication</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Main navigation">
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main">
+        <!-- Hero -->
+        <section class="ph-hero" id="home-section">
+            <div>
+                <span class="ph-eyebrow">Digital Assistive Technology</span>
+                <h1 class="ph-hero-title">Digital Support for Persons with Mobility Impairments</h1>
+                <p class="ph-hero-desc">
+                    ParaHelp is an assistive communication and daily-care platform designed to help paralyzed and
+                    mobility-impaired individuals express their needs clearly using capacitive touch sensors,
+                    eye-blink scanning, voice output, and real-time caretaker alerts in English, Hindi, and Marathi.
+                </p>
+                <div class="ph-hero-actions">
+                    <a href="Main.html" class="ph-btn ph-btn-primary ph-btn-lg">Open Communication Board</a>
+                    <a href="login.html" class="ph-btn ph-btn-secondary ph-btn-lg">Login</a>
+                    <a href="signup.html" class="ph-btn ph-btn-subtle ph-btn-lg">Sign Up</a>
+                </div>
+            </div>
+            <div class="ph-hero-media">
+                <img src="website2.jpg" alt="ParaHelp assistive communication interface overview">
+            </div>
+        </section>
+
+        <!-- Platform Highlights -->
+        <section class="ph-stats-grid" aria-label="ParaHelp highlights">
+            <div class="ph-stat-card">
+                <span class="ph-stat-value">3</span>
+                <span class="ph-stat-label">Languages (EN / HI / MR)</span>
+            </div>
+            <div class="ph-stat-card">
+                <span class="ph-stat-value">24</span>
+                <span class="ph-stat-label">Need &amp; Media Buttons</span>
+            </div>
+            <div class="ph-stat-card">
+                <span class="ph-stat-value">2</span>
+                <span class="ph-stat-label">Assistive Hardware Inputs</span>
+            </div>
+            <div class="ph-stat-card">
+                <span class="ph-stat-value">Multi</span>
+                <span class="ph-stat-label">Voice, SMS &amp; Email Alerts</span>
+            </div>
+        </section>
+
+        <!-- Multilingual Quick Launch -->
+        <section class="ph-section-card" aria-labelledby="boards-heading">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">Quick Launch</span>
+                <h2 id="boards-heading" class="ph-page-title">Choose a Communication Board</h2>
+                <p class="ph-page-subtitle">Each board displays 16 essential daily-need buttons and 8 entertainment/information shortcuts with automatic scanning highlights.</p>
+            </div>
+            <div class="ph-lang-grid">
+                <article class="ph-lang-card">
+                    <h3>English Board</h3>
+                    <p>Uses Web Speech API voice output with automatic 5-second scanning focus across all 24 buttons.</p>
+                    <a href="Main.html" class="ph-btn ph-btn-primary ph-btn-block">Launch English</a>
+                </article>
+                <article class="ph-lang-card">
+                    <h3>हिंदी बोर्ड (Hindi)</h3>
+                    <p>Plays clear pre-recorded Hindi voice notes for every need with keyboard Enter and touch support.</p>
+                    <a href="mainhindi.html" class="ph-btn ph-btn-primary ph-btn-block">हिंदी में शुरू करें</a>
+                </article>
+                <article class="ph-lang-card">
+                    <h3>मराठी बोर्ड (Marathi)</h3>
+                    <p>Plays pre-recorded Marathi audio notes with arrow-key navigation, Enter selection, and auto-scan.</p>
+                    <a href="mainmarathi.html" class="ph-btn ph-btn-primary ph-btn-block">मराठीत सुरू करा</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="ph-section-card" id="how-it-works" aria-labelledby="workflow-heading">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">Simple 3-Step Workflow</span>
+                <h2 id="workflow-heading" class="ph-page-title">How ParaHelp Works</h2>
+                <p class="ph-page-subtitle">Designed for fast setup by caretakers and effortless daily use by patients.</p>
+            </div>
+            <div class="ph-steps-grid">
+                <article class="ph-step-card">
+                    <span class="ph-step-num" aria-hidden="true">1</span>
+                    <h3>Caretaker Setup</h3>
+                    <p>Configure the patient name, caretaker mobile number, email, and preferred language from the Caretaker Settings panel.</p>
+                    <div class="ph-mt-2">
+                        <a href="Caretaker.html" class="ph-btn ph-btn-secondary">Open Caretaker Setup</a>
+                    </div>
+                </article>
+                <article class="ph-step-card">
+                    <span class="ph-step-num" aria-hidden="true">2</span>
+                    <h3>Patient Guide</h3>
+                    <p>Show clear instructions in English, Hindi, or Marathi explaining touch sensor timing, eye-blink selection, and sound alerts.</p>
+                    <div class="ph-mt-2">
+                        <a href="patient.html" class="ph-btn ph-btn-secondary">View Patient Guide</a>
+                    </div>
+                </article>
+                <article class="ph-step-card">
+                    <span class="ph-step-num" aria-hidden="true">3</span>
+                    <h3>Communicate &amp; Track</h3>
+                    <p>Patients select needs using the highlighted button grid while caretakers track daily routines and view activity reports.</p>
+                    <div class="ph-mt-2">
+                        <a href="dailyactivity.html" class="ph-btn ph-btn-secondary">Daily Activity Tracker</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Complete Features & Alert Modes -->
+        <section class="ph-section-card" aria-labelledby="features-heading">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">All Modules</span>
+                <h2 id="features-heading" class="ph-page-title">Features &amp; Alert Modes</h2>
+                <p class="ph-page-subtitle">Every communication mode, tracker, and support tool available inside ParaHelp.</p>
+            </div>
+            <div class="ph-feature-grid">
+                <article class="ph-feature-card">
+                    <h3>Voice Output Boards</h3>
+                    <p>Spoken alerts via Web Speech API (English) and local voice note audio files (Hindi &amp; Marathi) immediately notify nearby caretakers.</p>
+                    <div class="ph-mt-2"><a href="Main.html"><strong>Open Voice Board &rarr;</strong></a></div>
+                </article>
+                <article class="ph-feature-card">
+                    <h3>Twilio SMS Alert Board</h3>
+                    <p>Sends instant SMS alerts via the Node.js <code>/send-message</code> endpoint when connected to Twilio credentials.</p>
+                    <div class="ph-mt-2"><a href="sms_board.html"><strong>Open SMS Board &rarr;</strong></a></div>
+                </article>
+                <article class="ph-feature-card">
+                    <h3>Email &amp; Beep Alert Board</h3>
+                    <p>Dedicated form-driven alert board with audio beep playback and keyboard navigation for caregiver email workflows.</p>
+                    <div class="ph-mt-2"><a href="MessageMAIN.html"><strong>Open Email Alert Board &rarr;</strong></a></div>
+                </article>
+                <article class="ph-feature-card">
+                    <h3>Daily Activity Trackers</h3>
+                    <p>Schedule wake-up, bath, medication, and custom daily activities with browser <code>localStorage</code> persistence in EN, HI, and MR.</p>
+                    <div class="ph-mt-2"><a href="dailyactivity.html"><strong>Open Tracker &rarr;</strong></a></div>
+                </article>
+                <article class="ph-feature-card">
+                    <h3>Activity Reports</h3>
+                    <p>Visual pie-chart summaries of recorded button selections help caretakers understand frequent patient requests.</p>
+                    <div class="ph-mt-2"><a href="Graphs.html"><strong>View Reports &rarr;</strong></a></div>
+                </article>
+                <article class="ph-feature-card">
+                    <h3>Help, FAQ &amp; Support</h3>
+                    <p>Setup guides, troubleshooting tips for capacitive touch and eye-blink sensors, and direct contact options.</p>
+                    <div class="ph-mt-2"><a href="Help1.html"><strong>Visit Help Center &rarr;</strong></a></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About & Hardware Technologies -->
+        <section class="ph-section-card" id="about-content" aria-labelledby="about-heading">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">About ParaHelp</span>
+                <h2 id="about-heading" class="ph-page-title">Empowering Independence with Assistive Hardware</h2>
+                <p class="ph-page-subtitle">
+                    At ParaHelp, our mission is to provide persons with mobility impairments the tools and support they need
+                    to communicate effectively and manage their daily activities with dignity and independence.
+                </p>
+            </div>
+
+            <h3 class="ph-section-title">Two Core Assistive Input Technologies</h3>
+            <div class="ph-faq-grid ph-mt-2">
+                <article class="ph-faq-card">
+                    <strong>1. Capacitive Touch Sensor</strong>
+                    <p>Allows users to control and communicate using gentle finger touch alone. When the green highlight lands on the desired option, a light touch selects it and triggers the alert.</p>
+                    <img src="capacitive-touch-sensor.jpg" alt="Capacitive Touch Sensor setup" class="ph-mt-2" style="border-radius: 10px; border: 1px solid var(--ph-border);">
+                    <p class="ph-caption">Capacitive Touch Sensor</p>
+                </article>
+                <article class="ph-faq-card">
+                    <strong>2. Eye-Blinking Input Glasses</strong>
+                    <p>A specialized wearable tool designed to help users communicate through intentional eye blinks, enabling hands-free interaction with the scanning communication interface.</p>
+                    <img src="eye-blink-glasses.jpg" alt="Eye-Blinking Input Glasses setup" class="ph-mt-2" style="border-radius: 10px; border: 1px solid var(--ph-border);">
+                    <p class="ph-caption">Eye-Blinking Input Glasses</p>
+                </article>
+            </div>
+
+            <div class="ph-faq-grid ph-mt-2">
+                <article class="ph-faq-card">
+                    <strong>Our Vision</strong>
+                    <p>We envision a world where persons with mobility impairments can lead fulfilling lives with dignity and independence. Our goal is to break down communication barriers and create inclusive, affordable solutions.</p>
+                </article>
+                <article class="ph-faq-card">
+                    <strong>Built by Students</strong>
+                    <p>Developed at Government Polytechnic Nagpur (Computer Engineering Department) to bridge hardware sensors, multilingual software, and compassionate patient care.</p>
+                    <div class="ph-mt-2"><a href="Dev.html"><strong>Meet the Development Team &rarr;</strong></a></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Community Banner -->
+        <section class="ph-card ph-card-sm ph-mt-3 ph-text-center">
+            <img src="social.jpg" alt="ParaHelp community and support" style="width: 100%; max-width: 340px; border-radius: 12px; margin: 0 auto; display: block;">
+            <div class="ph-btn-row">
+                <a href="Caretaker.html" class="ph-btn ph-btn-primary">Start Setup Now</a>
+                <a href="Contact.html" class="ph-btn ph-btn-secondary">Contact Support</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">Home</a>
+                <a href="Help1.html">Help</a>
+                <a href="Contact.html">Contact</a>
+                <a href="Dev.html">Team</a>
+                <a href="Instruction.html">Instructions</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="parahelp-ui.js"></script>
+</body>
+</html>

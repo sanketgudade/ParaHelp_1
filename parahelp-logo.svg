@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ParaHelp Logo">
+  <defs>
+    <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#137a8a"/>
+      <stop offset="100%" stop-color="#0b4e5a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Brand Badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#phGrad)"/>
+
+  <!-- Subtle Care / Assistive Eye Arc -->
+  <path d="M24 64 C38 38, 90 38, 104 64 C90 90, 38 90, 24 64 Z"
+        fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round" opacity="0.28"/>
+
+  <!-- Bold Accessible "P" Monogram -->
+  <path d="M42 94 V34 H69 C83 34 92 43 92 56 C92 69 83 78 69 78 H54 V94 Z M54 45 V67 H68 C75 67 80 62.5 80 56 C80 49.5 75 45 68 45 Z"
+        fill="#ffffff"/>
+
+  <!-- Emerald Touch / Active Scan Signal Dot -->
+  <circle cx="94" cy="90" r="13" fill="#0b4e5a"/>
+  <circle cx="94" cy="90" r="9" fill="#22c55e"/>
+  <circle cx="94" cy="90" r="3.5" fill="#ffffff"/>
+</svg>

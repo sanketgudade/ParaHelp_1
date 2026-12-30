@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistive Interface (SMS) — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body class="ph-board-page">
+    <a class="ph-skip-link" href="#buttonContainer">Skip to communication buttons</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">SMS Alert Board</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Communication navigation">
+                <div class="ph-lang-pills" role="navigation" aria-label="Language selection">
+                    <a href="Main.html" class="active" aria-current="page">EN</a>
+                    <a href="mainhindi.html">हिंदी</a>
+                    <a href="mainmarathi.html">मराठी</a>
+                </div>
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="ph-board-main">
+        <div class="ph-board-heading">
+            <h1>We Are Here to Help You</h1>
+            <span class="ph-board-mode-badge">Twilio SMS Alert Mode (/send-message) &bull; Auto-scan every 3s</span>
+        </div>
+
+<div>
+    <div class="container" id="buttonContainer">
+        <button class="button" data-message="I want food" style="background-image: url('food.png');">
+            <span class="button-label">Food</span>
+        </button>
+        <button class="button" data-message="I need to go to the toilet" style="background-image: url('toilet.png');">
+            <span class="button-label">Toilet</span>
+        </button>
+        <button class="button" data-message="Please change my clothes" style="background-image: url('clothes.png');">
+            <span class="button-label">Clothes</span>
+        </button>
+        <button class="button" data-message="I want to go outside" style="background-image: url('outside.png');">
+            <span class="button-label">Outside</span>
+        </button>
+        <button class="button" data-message="I want tea" style="background-image: url('tea.png');">
+            <span class="button-label">Tea</span>
+        </button>
+        <button class="button" data-message="I want milk" style="background-image: url('milk.png');">
+            <span class="button-label">Milk</span>
+        </button>
+        <button class="button" data-message="I want water" style="background-image: url('water.png');">
+            <span class="button-label">Water</span>
+        </button>
+        <button class="button" data-message="I need help" style="background-image: url('help.png');">
+            <span class="button-label">Help</span>
+        </button>
+        <button class="button" data-message="I want to rest" style="background-image: url('rest.png');">
+            <span class="button-label">Rest</span>
+        </button>
+        <button class="button" data-message="I am feeling uncomfortable" style="background-image: url('uncomfortable.png');">
+            <span class="button-label">Uncomfortable</span>
+        </button>
+        <button class="button" data-message="I am happy" style="background-image: url('happy.png');">
+            <span class="button-label">Happy</span>
+        </button>
+        <button class="button" data-message="I am sad" style="background-image: url('sad.png');">
+            <span class="button-label">Sad</span>
+        </button>
+        <button class="button" data-message="I am feelingng  cold" style="background-image: url('cold.png');">
+            <span class="button-label">Cold</span>
+        </button>
+        <button class="button" data-message="I am feeling hot" style="background-image: url('hot.png');">
+            <span class="button-label">Hot</span>
+        </button>
+        <button class="button" data-message="I need medication" style="background-image: url('medication.png');">
+            <span class="button-label">Medication</span>
+        </button>
+        <button class="button" data-message="I need to talk" style="background-image: url('talk.png');">
+            <span class="button-label">Talk</span>
+        </button>
+        
+        
+        <button class="button" data-message="Open Instagram" style="background-image: url('instagram.png');" onclick="window.open('https://www.instagram.com', '_blank')">
+            <span class="button-label">Instagram</span>
+        </button>
+        <button class="button" data-message="Open YouTube" style="background-image: url('youtube.png');" onclick="window.open('https://www.youtube.com', '_blank')">
+            <span class="button-label">YouTube</span>
+        </button>
+        <button class="button" data-message="Open Netflix" style="background-image: url('netflix.png');" onclick="window.open('https://www.netflix.com', '_blank')">
+            <span class="button-label">Netflix</span>
+        </button>
+        <button class="button" data-message="Open Spotify" style="background-image: url('spotify.png');" onclick="window.open('https://www.spotify.com', '_blank')">
+            <span class="button-label">Spotify</span>
+        </button>
+        <button class="button" data-message="Open Snapchat" style="background-image: url('snapchat.png');" onclick="window.open('https://www.snapchat.com', '_blank')">
+            <span class="button-label">Snapchat</span>
+        </button>
+        <button class="button" data-message="Open News" style="background-image: url('news.png');" onclick="window.open('https://www.bbc.com/news', '_blank')">
+            <span class="button-label">News</span>
+        </button>
+        <button class="button" data-message="Open Drama" style="background-image: url('drama.png');" onclick="window.open('https://www.drama.com', '_blank')">
+            <span class="button-label">Drama</span>
+        </button>
+        <button class="button" data-message="Play Bhajan" style="background-image: url('bhajan.png');" onclick="window.open('https://www.bhajan.com', '_blank')">
+            <span class="button-label">Bhajan</span>
+        </button>
+    </div>
+    <div id="message-container">
+        <div id="message"><marquee></marquee></div>
+    </div>
+</div>
+    </main>
+
+    <script src="parahelp-ui.js"></script>
+<script>
+    const phoneNumber = localStorage.getItem('caretakerMobile') || ''; 
+
+    async function sendMessage(message) {
+        if (!phoneNumber) { console.warn('Configure caretakerMobile in Caretaker settings before sending SMS.'); return; }
+        try {
+            const response = await fetch('/send-message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    message: message,
+                    to: phoneNumber
+                })
+            });
+            const result = await response.text();
+            console.log(result);
+        } catch (error) {
+            console.error('Error sending message:', error);
+        }
+    }
+
+    let currentIndex = 0;
+    const buttons = document.querySelectorAll('.button'); // Ensure buttons are correctly selected
+    const interval = 3000; 
+    let intervalId;
+
+    function updateOutline() {
+        buttons.forEach((button, index) => {
+            button.classList.toggle('outline', index === currentIndex);
+        });
+    }
+
+    function startOutlineRotation() {
+        intervalId = setInterval(() => {
+            updateOutline();
+            currentIndex = (currentIndex + 1) % buttons.length;
+        }, interval);
+    }
+
+    function stopOutlineRotation() {
+        clearInterval(intervalId);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        startOutlineRotation();
+
+        buttons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const message = event.currentTarget.getAttribute('data-message');
+                const messageElement = document.querySelector('#message marquee');
+                messageElement.textContent = message;
+                sendMessage(message); // Send message to Twilio
+                stopOutlineRotation(); 
+                setTimeout(startOutlineRotation, 5000); 
+            });
+        });
+    });
+</script>
+</body>
+</html>

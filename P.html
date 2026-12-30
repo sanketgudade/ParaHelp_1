@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <script>
+        setTimeout(function() {
+            window.location.href = 'Intro.html';
+        }, 5000);
+    </script>
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <main class="ph-main-centered">
+        <div class="ph-card ph-text-center" style="max-width: 440px; width: 100%;">
+            <img src="parahelp-logo.svg" alt="ParaHelp Logo" class="ph-splash-logo">
+            <h1 class="ph-page-title ph-mt-2" style="color: var(--ph-primary);">PARAHELP</h1>
+            <p class="ph-page-subtitle">Preparing your assistive communication interface...</p>
+            <div class="ph-progress-track" role="progressbar" aria-label="Loading ParaHelp">
+                <div class="ph-progress-bar"></div>
+            </div>
+            <div class="ph-btn-row">
+                <a href="Intro.html" class="ph-btn ph-btn-secondary">Continue Now</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

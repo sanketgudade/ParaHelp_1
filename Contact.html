@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <a class="ph-skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">Assistive Communication</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Primary navigation">
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html" class="active" aria-current="page">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main">
+        <div class="ph-page-header">
+            <span class="ph-eyebrow">Support</span>
+            <h1 class="ph-page-title">Get in Touch With Us</h1>
+            <p class="ph-page-subtitle">We're here to answer any questions you may have about ParaHelp.</p>
+        </div>
+
+        <div class="ph-contact-grid">
+            <section class="ph-card">
+                <h2 class="ph-section-title">Your Details</h2>
+                <form action="#" method="POST">
+                    <div class="ph-form-group">
+                        <label class="ph-label" for="name">Name</label>
+                        <input class="ph-input" type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-label" for="email">Email</label>
+                        <input class="ph-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-label" for="phone">Phone</label>
+                        <input class="ph-input" type="tel" id="phone" name="phone" placeholder="Optional phone number">
+                    </div>
+
+                    <div class="ph-form-group">
+                        <label class="ph-label" for="message">Message</label>
+                        <textarea class="ph-textarea" id="message" name="message" rows="4" placeholder="Write your question or feedback..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="ph-btn ph-btn-primary ph-btn-lg ph-btn-block">Submit</button>
+                </form>
+            </section>
+
+            <aside class="ph-card">
+                <h2 class="ph-section-title">Contact Information</h2>
+                <address style="font-style: normal; line-height: 2;">
+                    <strong>Phone:</strong> <a href="tel:1234567890">123-456-7890</a><br>
+                    <strong>Email:</strong> <a href="mailto:info@example.com">info@example.com</a><br>
+                    <strong>Institution:</strong> Government Polytechnic Nagpur, Computer Engineering Dept.
+                </address>
+                <div class="ph-alert ph-alert-info ph-mt-2">
+                    Need quick setup help? Visit the <a href="Help1.html"><strong>Help &amp; FAQ Center</strong></a> or
+                    <a href="Caretaker.html"><strong>Caretaker Instructions</strong></a>.
+                </div>
+                <div class="ph-btn-row" style="justify-content: flex-start;">
+                    <a href="index.html" class="ph-btn ph-btn-subtle">Back to Home</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">Home</a>
+                <a href="Help1.html">Help</a>
+                <a href="Contact.html">Contact</a>
+                <a href="Dev.html">Team</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="parahelp-ui.js"></script>
+</body>
+</html>

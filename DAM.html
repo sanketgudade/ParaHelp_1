@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दैनिक क्रियाकलाप ट्रॅकर — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body class="ph-has-fab" onload="loadActivities()">
+    <a class="ph-skip-link" href="#main-content">मुख्य मजकुरावर जा</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">दैनिक क्रियाकलाप ट्रॅकर</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Tracker navigation">
+                <div class="ph-lang-pills" role="navigation" aria-label="भाषा निवडा">
+                    <a href="dailyactivity.html">EN</a>
+                    <a href="DAH.html">हिंदी</a>
+                    <a href="DAM.html" class="active" aria-current="page">मराठी</a>
+                </div>
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html" class="active" aria-current="page">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main">
+        <div class="ph-tracker-card container">
+            <div class="ph-page-header">
+                <span class="ph-eyebrow">दैनिक दिनचर्या</span>
+                <h1 class="ph-page-title">दैनिक क्रियाकलाप ट्रॅकर</h1>
+                <p class="ph-page-subtitle">नियमित वेळा सेट करा किंवा नवीन क्रियाकलाप जोडण्यासाठी + बटन (तळाशी उजवीकडे) दाबा.</p>
+            </div>
+
+            <!-- वापरकर्त्याद्वारे जोडलेल्या कस्टम क्रियाकलाप -->
+            <div id="customActivities"></div>
+
+            <form id="activityForm">
+                <div class="ph-form-group">
+                    <label class="ph-label" for="wakeUp">जागण्याचा वेळ:</label>
+                    <input class="ph-input" type="time" id="wakeUp" name="wakeUp">
+                </div>
+
+                <div class="ph-form-group">
+                    <label class="ph-label" for="bathTime">अंघोळ करण्याचा वेळ:</label>
+                    <input class="ph-input" type="time" id="bathTime" name="bathTime">
+                </div>
+
+                <div class="ph-btn-row">
+                    <button type="button" class="ph-btn ph-btn-primary ph-btn-lg ph-btn-block" onclick="saveActivity()">क्रियाकलाप जतन करा</button>
+                    <a href="mainmarathi.html" class="ph-btn ph-btn-subtle ph-btn-block">संवाद बोर्डवर परत जा</a>
+                </div>
+            </form>
+
+            <!-- पुष्टीसाठी पॉपअप -->
+            <div id="popup" class="popup" role="alertdialog" aria-live="polite">
+                <div>क्रियाकलाप यशस्वीरित्या जतन केला गेला!</div>
+                <button type="button" onclick="confirmPopup()">ठीक आहे</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- नवीन क्रियाकलाप जोडण्यासाठी + बटन -->
+    <button type="button" class="ph-fab add-activity-btn" onclick="addNewActivity()" aria-label="नवीन क्रियाकलाप जोडा" title="नवीन क्रियाकलाप जोडा">+</button>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">होम</a>
+                <a href="mainmarathi.html">मराठी बोर्ड</a>
+                <a href="Help1.html">मदत</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="parahelp-ui.js"></script>
+    <script>
+        function loadActivities() {
+            const savedActivities = JSON.parse(localStorage.getItem('customActivities')) || [];
+            savedActivities.forEach(activity => {
+                addActivityElement(activity.name, activity.time);
+            });
+        }
+
+        function saveActivity() {
+            const wakeUp = document.getElementById('wakeUp').value;
+            const bathTime = document.getElementById('bathTime').value;
+
+            document.getElementById('popup').classList.add('active');
+
+            if (wakeUp) {
+                saveActivityToLocalStorage('जागण्याचा वेळ', wakeUp);
+                addActivityElement('जागण्याचा वेळ', wakeUp);
+            }
+            if (bathTime) {
+                saveActivityToLocalStorage('अंघोळ करण्याचा वेळ', bathTime);
+                addActivityElement('अंघोळ करण्याचा वेळ', bathTime);
+            }
+        }
+
+        function confirmPopup() {
+            closePopup();
+            window.location.href = 'mainmarathi.html';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+        }
+
+        function addNewActivity() {
+            const name = prompt("कृपया क्रियाकलापाचे नाव प्रविष्ट करा:");
+            if (name) {
+                const convertedName = convertToHindi(name);
+                const time = prompt("कृपया क्रियाकलापाचा वेळ (HH:MM) प्रविष्ट करा:");
+                if (time) {
+                    addActivityElement(convertedName, time);
+                    saveActivityToLocalStorage(convertedName, time);
+                }
+            }
+        }
+
+        const translationDict = {
+            "play": "खेळणे",
+            "sing": "गाणे",
+            "dance": "नृत्य करणे",
+            "exercise": "व्यायाम करणे",
+            "medicine": "औषध घेणे",
+            "breakfast": "नाश्ता",
+            "dinner": "रातचे जेवण",
+            "lunch": "दोपहरचे जेवण",
+            "nap time": "झोपेची वेळ",
+            "eat": "खाणे",
+            "sleep time": "झोपेची वेळ",
+            "study": "अध्ययन",
+            "work": "काम",
+            "run": "धावणे",
+            "walk": "चलणे",
+            "read": "वाचन",
+        };
+
+        function convertToHindi(name) {
+            return translationDict[name.toLowerCase()] || name;
+        }
+
+        function addActivityElement(name, time) {
+            const customActivityDiv = document.createElement('div');
+            customActivityDiv.classList.add('activity');
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'activity-name';
+            nameSpan.textContent = name;
+
+            const timeInput = document.createElement('input');
+            timeInput.type = 'time';
+            timeInput.className = 'activity-time';
+            timeInput.value = time;
+            timeInput.addEventListener('change', function () {
+                updateActivityTime(timeInput, name);
+            });
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'delete-option';
+            deleteBtn.textContent = 'हटवा';
+            deleteBtn.addEventListener('click', function () {
+                deleteActivity(deleteBtn);
+            });
+
+            customActivityDiv.appendChild(nameSpan);
+            customActivityDiv.appendChild(timeInput);
+            customActivityDiv.appendChild(deleteBtn);
+
+            const customActivitiesDiv = document.getElementById('customActivities');
+            customActivitiesDiv.appendChild(customActivityDiv);
+        }
+
+        function saveActivityToLocalStorage(name, time) {
+            const savedActivities = JSON.parse(localStorage.getItem('customActivities')) || [];
+            savedActivities.push({ name, time });
+            localStorage.setItem('customActivities', JSON.stringify(savedActivities));
+        }
+
+        function updateActivityTime(element, name) {
+            const newTime = element.value;
+            updateActivityTimeInLocalStorage(name, newTime);
+        }
+
+        function updateActivityTimeInLocalStorage(name, newTime) {
+            let savedActivities = JSON.parse(localStorage.getItem('customActivities')) || [];
+            savedActivities = savedActivities.map(activity => {
+                if (activity.name === name) {
+                    return { name, time: newTime };
+                }
+                return activity;
+            });
+            localStorage.setItem('customActivities', JSON.stringify(savedActivities));
+        }
+
+        function deleteActivity(element) {
+            const activityDiv = element.parentElement;
+            const activityName = activityDiv.querySelector('.activity-name').textContent;
+
+            activityDiv.remove();
+            deleteActivityFromLocalStorage(activityName);
+        }
+
+        function deleteActivityFromLocalStorage(name) {
+            const savedActivities = JSON.parse(localStorage.getItem('customActivities')) || [];
+            const updatedActivities = savedActivities.filter(activity => activity.name !== name);
+            localStorage.setItem('customActivities', JSON.stringify(updatedActivities));
+        }
+    </script>
+</body>
+</html>

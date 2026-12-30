@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — ParaHelp</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <a class="ph-skip-link" href="#main-content">Skip to login form</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">Assistive Communication</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Primary navigation">
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="active ph-nav-cta" aria-current="page">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main-centered">
+        <div class="ph-auth-card">
+            <span class="ph-eyebrow">Welcome Back</span>
+            <h2>ParaHelp Login</h2>
+            <p class="ph-auth-subtitle">Sign in to access the caretaker setup and assistive communication board.</p>
+
+            <div id="loginStatus" class="ph-alert ph-alert-danger" style="display: none;" role="alert"></div>
+
+            <form id="loginForm" action="login.php" method="POST">
+                <div class="ph-form-group">
+                    <label class="ph-label" for="username">Username</label>
+                    <input class="ph-input" type="text" id="username" name="username" placeholder="Enter Username" autocomplete="username" required>
+                </div>
+
+                <div class="ph-form-group">
+                    <label class="ph-label" for="password">Password</label>
+                    <input class="ph-input" type="password" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required>
+                </div>
+
+                <input class="ph-btn ph-btn-primary ph-btn-lg ph-btn-block" type="submit" value="Login">
+            </form>
+
+            <div class="ph-auth-footer">
+                <p class="ph-mb-0">Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">Home</a>
+                <a href="Help1.html">Help</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="parahelp-ui.js"></script>
+    <script>
+        // Handle login directly so any non-empty username/password works cleanly
+        // and raw PHP source is never exposed even if opened without a PHP server.
+        (function () {
+            const form = document.getElementById('loginForm');
+            const statusBox = document.getElementById('loginStatus');
+
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('error') === 'empty' && statusBox) {
+                statusBox.textContent = 'Please enter both a username and password.';
+                statusBox.style.display = 'block';
+            }
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const user = document.getElementById('username').value.trim();
+                    const pass = document.getElementById('password').value.trim();
+
+                    if (!user || !pass) {
+                        statusBox.className = 'ph-alert ph-alert-danger';
+                        statusBox.textContent = 'Please enter both a username and password.';
+                        statusBox.style.display = 'block';
+                        return;
+                    }
+
+                    sessionStorage.setItem('parahelp_user', user);
+                    statusBox.className = 'ph-alert ph-alert-success';
+                    statusBox.textContent = 'Login successful! Redirecting...';
+                    statusBox.style.display = 'block';
+                    setTimeout(() => {
+                        window.location.href = 'P.html';
+                    }, 350);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

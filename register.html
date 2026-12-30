@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARAhelp Sign Up</title>
+    <link rel="stylesheet" href="parahelp.css">
+    <link rel="icon" type="image/svg+xml" href="parahelp-logo.svg">
+</head>
+<body>
+    <a class="ph-skip-link" href="#main-content">Skip to registration form</a>
+
+    <header class="ph-header">
+        <div class="ph-header-inner">
+            <a class="ph-brand" href="index.html">
+                <img class="ph-brand-logo" src="parahelp-logo.svg" alt="" aria-hidden="true">
+                <span class="ph-brand-text">
+                    <span>ParaHelp</span>
+                    <span class="ph-brand-sub">Assistive Communication</span>
+                </span>
+            </a>
+
+            <nav class="ph-nav" aria-label="Main navigation">
+                <div class="ph-lang-pills" role="navigation" aria-label="Registration language">
+                <a href="register.html?lang=en">EN</a>
+                <a href="register.html?lang=hi">हिंदी</a>
+                <a href="register.html?lang=mr">मराठी</a>
+            </div>
+                <button class="ph-nav-toggle" type="button" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span class="ph-hamburger-icon" aria-hidden="true">&#9776;</span>
+                    <span class="ph-nav-toggle-label">Menu</span>
+                </button>
+                <ul class="ph-nav-links" id="nav-links">
+                    <li class="ph-nav-section-label">Main</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-content">About ParaHelp</a></li>
+                    <li><a href="index.html#how-it-works">How It Works</a></li>
+                    <li class="ph-nav-section-label">Setup &amp; Guides</li>
+                    <li><a href="Caretaker.html">Caretaker Setup</a></li>
+                    <li><a href="patient.html">Patient Guide</a></li>
+                    <li><a href="Instruction.html">Instructions</a></li>
+                    <li class="ph-nav-section-label">Communication Boards</li>
+                    <li><a href="Main.html">English Board</a></li>
+                    <li><a href="mainhindi.html">हिंदी बोर्ड (Hindi)</a></li>
+                    <li><a href="mainmarathi.html">मराठी बोर्ड (Marathi)</a></li>
+                    <li><a href="sms_board.html">SMS Alert Board</a></li>
+                    <li><a href="MessageMAIN.html">Email Alert Board</a></li>
+                    <li class="ph-nav-section-label">Daily Care &amp; Reports</li>
+                    <li><a href="dailyactivity.html">Daily Activity (EN)</a></li>
+                    <li><a href="DAH.html">दैनिक गतिविधि (HI)</a></li>
+                    <li><a href="DAM.html">दैनिक क्रियाकलाप (MR)</a></li>
+                    <li><a href="Graphs.html">Activity Report</a></li>
+                    <li class="ph-nav-section-label">Support &amp; Info</li>
+                    <li><a href="Help1.html">Help &amp; FAQ</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                    <li><a href="Dev.html">Development Team</a></li>
+                    <li class="ph-nav-section-label">Account</li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="login.html" class="ph-nav-cta">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="ph-main-centered">
+        <div class="ph-auth-card">
+            <span class="ph-eyebrow">Register</span>
+            <h2 id="signup-header">PARAhelp Sign Up</h2>
+            <p class="ph-auth-subtitle">Select your preferred language above or complete registration below.</p>
+
+            <form action="P.html" method="POST">
+                <div class="ph-form-group">
+                    <label class="ph-label" for="fullname" id="fullname-label">Full Name</label>
+                    <input class="ph-input" type="text" id="fullname" name="fullname" placeholder="Full Name" required>
+                </div>
+
+                <div class="ph-form-group">
+                    <label class="ph-label" for="username" id="username-label">Username</label>
+                    <input class="ph-input" type="text" id="username" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="ph-form-group">
+                    <label class="ph-label" for="password" id="password-label">Password</label>
+                    <input class="ph-input" type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+
+                <input class="ph-btn ph-btn-primary ph-btn-lg ph-btn-block" type="submit" id="signup-btn" value="Sign Up">
+            </form>
+
+            <div class="ph-auth-footer">
+                <p id="login-message" class="ph-mb-0">Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="ph-footer">
+        <div class="ph-footer-inner">
+            <span>&copy; ParaHelp &mdash; Developed by <a href="Dev.html">GP Nagpur Computer Engineering Dept</a></span>
+            <div class="ph-footer-links">
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function getLanguage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('lang') || 'en';
+        }
+
+        function setLanguageContent(lang) {
+            const signupHeader = document.getElementById('signup-header');
+            const loginMessage = document.getElementById('login-message');
+            const fullnameInput = document.getElementById('fullname');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const signupButton = document.getElementById('signup-btn');
+            const fullnameLabel = document.getElementById('fullname-label');
+            const usernameLabel = document.getElementById('username-label');
+            const passwordLabel = document.getElementById('password-label');
+
+            document.querySelectorAll('.ph-lang-pills a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href').endsWith('=' + lang));
+            });
+
+            if (lang === 'en') {
+                signupHeader.textContent = "PARAhelp Sign Up";
+                fullnameLabel.textContent = "Full Name";
+                usernameLabel.textContent = "Username";
+                passwordLabel.textContent = "Password";
+                fullnameInput.placeholder = "Full Name";
+                usernameInput.placeholder = "Username";
+                passwordInput.placeholder = "Password";
+                signupButton.value = "Sign Up";
+                loginMessage.innerHTML = 'Already have an account? <a href="login.html">Login here</a>';
+            } else if (lang === 'mr') {
+                signupHeader.textContent = "PARAhelp साइन अप";
+                fullnameLabel.textContent = "पूर्ण नाव";
+                usernameLabel.textContent = "वापरकर्ता नाव";
+                passwordLabel.textContent = "पासवर्ड";
+                fullnameInput.placeholder = "पूर्ण नाव";
+                usernameInput.placeholder = "वापरकर्ता नाव";
+                passwordInput.placeholder = "पासवर्ड";
+                signupButton.value = "साइन अप करा";
+                loginMessage.innerHTML = 'तुमचं अकाऊंट आहे का? <a href="login.html">इथे लॉगिन करा</a>';
+            } else if (lang === 'hi') {
+                signupHeader.textContent = "PARAhelp साइन अप";
+                fullnameLabel.textContent = "पूरा नाम";
+                usernameLabel.textContent = "उपयोगकर्ता नाम";
+                passwordLabel.textContent = "पासवर्ड";
+                fullnameInput.placeholder = "पूरा नाम";
+                usernameInput.placeholder = "उपयोगकर्ता नाम";
+                passwordInput.placeholder = "पासवर्ड";
+                signupButton.value = "साइन अप करें";
+                loginMessage.innerHTML = 'पहले से अकाउंट है? <a href="login.html">यहां लॉगिन करें</a>';
+            }
+        }
+
+        const language = getLanguage();
+        setLanguageContent(language);
+    </script>
+    <script src="parahelp-ui.js"></script>
+</body>
+</html>

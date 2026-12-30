@@ -1,0 +1,40 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Private keys & certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs, temp files & backups
+*.log
+*.bak
+*.tmp
+*_backup_*
+PyWhatKit_DB.txt
+tempCodeRunnerFile.*
+
+# Local database dumps (keep schema files)
+*.dump
+*.sql
+!database/schema.sql
